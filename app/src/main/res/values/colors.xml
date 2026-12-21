@@ -1,17 +1,7 @@
-
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <color name="primary">#0F172A</color>
-    <color name="primary_dark">#020617</color>
-    <color name="accent">#38BDF8</color>
-
-    <color name="keyboard_background">#0F172A</color>
-    <color name="key_background">#334155</color>
-    <color name="key_text">#FFFFFF</color>
-
-    <color name="white">#FFFFFF</color>
-    <color name="black">#000000</color>
-    <color name="light_gray">#CBD5E1</color>
-
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="key_background">#FF2B2B2B</color>
+    <color name="key_text">#FFFFFFFF</color>
+    <color name="keyboard_background">#FF1A1A1A</color>
 </resources>
