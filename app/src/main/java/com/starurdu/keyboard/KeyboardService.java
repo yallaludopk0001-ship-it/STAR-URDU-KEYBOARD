@@ -268,7 +268,8 @@ public class KeyboardService extends InputMethodService {
         button.setPadding(0, 0, 0, 0);
         button.setMinHeight(0);
         button.setMinimumHeight(0);
-        button.setMinWidth(0);\n        button.setIncludeFontPadding(false);
+        button.setMinWidth(0);
+        button.setIncludeFontPadding(false);
         button.setBackground(keyBackground(special));
         button.setOnClickListener(v -> {
             String value = label;
