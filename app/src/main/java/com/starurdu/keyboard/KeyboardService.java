@@ -26,7 +26,7 @@ public class KeyboardService extends InputMethodService {
         {"خ","ح","ج","چ","ث","ت","ٹ","ب","پ","ا"},
         {"ص","ش","س","ژ","ز","ڑ","ر","ذ","ڈ","د"},
         {"ل","گ","ک","ق","ف","غ","ع","ظ","ط","ض"},
-        {"ک","ے","ئ","ی","ء","ہ","ھ","و","ن","م"}
+        {"ک","ے","ئ","ی","ء","ھ","ہ","و","ن"}
     };
 
     private final String[][] englishRows = {
@@ -65,7 +65,7 @@ public class KeyboardService extends InputMethodService {
             addCharacterRow(urduRows[0], 0.0f, 0.0f, false);
             addCharacterRow(urduRows[1], 0.0f, 0.0f, false);
             addCharacterRow(urduRows[2], 0.0f, 0.0f, false);
-            addCharacterRow(urduRows[3], 0.0f, 0.0f, false);
+            addUrduLastRow();
         }
         addBottomRow();
     }
@@ -104,7 +104,7 @@ public class KeyboardService extends InputMethodService {
                 else sendText("🙂");
             });
         }
-        keyboard.addView(bar, new LinearLayout.LayoutParams(-1, dp(44)));
+        keyboard.addView(bar, new LinearLayout.LayoutParams(-1, dp(47)));
     }
 
     private void addUtilityBar() {
@@ -136,7 +136,7 @@ public class KeyboardService extends InputMethodService {
         bar.addView(mic, new LinearLayout.LayoutParams(dp(42), dp(36)));
         mic.setOnClickListener(v -> Toast.makeText(this, "Voice input is not available yet", Toast.LENGTH_SHORT).show());
 
-        keyboard.addView(bar, new LinearLayout.LayoutParams(-1, dp(39)));
+        keyboard.addView(bar, new LinearLayout.LayoutParams(-1, dp(41)));
     }
 
     private TextView utility(String label, int size) {
@@ -154,6 +154,26 @@ public class KeyboardService extends InputMethodService {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(1), dp(31));
         lp.setMargins(dp(7), 0, dp(7), 0);
         bar.addView(divider, lp);
+    }
+
+    private void addUrduLastRow() {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER);
+        row.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        for (String letter : urduRows[3]) {
+            Button key = makeKey(letter, "", false);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(46), 1f);
+            lp.setMargins(dp(2), dp(2), dp(2), dp(2));
+            row.addView(key, lp);
+        }
+        Button delete = makeKey("⌫", "", true);
+        delete.setTextSize(25);
+        delete.setOnClickListener(v -> deleteOne());
+        LinearLayout.LayoutParams deleteLp = new LinearLayout.LayoutParams(0, dp(46), 1f);
+        deleteLp.setMargins(dp(2), dp(2), dp(2), dp(2));
+        row.addView(delete, deleteLp);
+        keyboard.addView(row, new LinearLayout.LayoutParams(-1, dp(54)));
     }
 
     private void addEnglishRows() {
@@ -188,7 +208,7 @@ public class KeyboardService extends InputMethodService {
             addLetter(row, value, 1f, hint, small);
         }
         if (rightInset > 0) row.addView(new View(this), new LinearLayout.LayoutParams(0, 1, rightInset));
-        keyboard.addView(row, new LinearLayout.LayoutParams(-1, dp(50)));
+        keyboard.addView(row, new LinearLayout.LayoutParams(-1, dp(54)));
     }
 
     private void addLetter(LinearLayout row, String value, float weight) {
@@ -209,7 +229,7 @@ public class KeyboardService extends InputMethodService {
         row.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
 
         addActionKey(row, symbolsMode ? "ABC" : "?123", 1.1f, this::toggleSymbols, true);
-        addActionKey(row, englishMode ? "اردو" : "ABC", 0.85f, () -> {
+        addActionKey(row, englishMode ? "اردو" : "ABC", 0.95f, () -> {
             englishMode = !englishMode;
             symbolsMode = false;
             shiftMode = false;
@@ -231,7 +251,7 @@ public class KeyboardService extends InputMethodService {
     private void addActionKey(LinearLayout row, String label, float weight,
                               Runnable action, boolean special) {
         Button button = makeKey(label, "", special);
-        button.setTextSize(label.length() > 3 ? 15 : 22);
+        button.setTextSize(label.length() > 3 ? 13 : 20);
         button.setOnClickListener(v -> action.run());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(49), weight);
         lp.setMargins(dp(2), dp(3), dp(2), dp(2));
@@ -248,7 +268,7 @@ public class KeyboardService extends InputMethodService {
         button.setPadding(0, 0, 0, 0);
         button.setMinHeight(0);
         button.setMinimumHeight(0);
-        button.setMinWidth(0);
+        button.setMinWidth(0);\n        button.setIncludeFontPadding(false);
         button.setBackground(keyBackground(special));
         button.setOnClickListener(v -> {
             String value = label;
