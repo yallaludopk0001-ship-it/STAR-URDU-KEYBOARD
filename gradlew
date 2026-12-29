@@ -1,4 +1,3 @@
-
 #!/bin/sh
 
 APP_HOME=$(cd "${0%/*}" && pwd)
@@ -24,4 +23,5 @@ if [ ! -d "$GRADLE_DIR/gradle-$GRADLE_VERSION" ]; then
     rm gradle.zip
 fi
 
+cd "$APP_HOME" || exit 1
 exec "$GRADLE_DIR/gradle-$GRADLE_VERSION/bin/gradle" "$@"
